@@ -111,7 +111,7 @@
       position: relative; overflow: hidden;
       padding: 30px clamp(18px, 4vw, 42px) 34px;
       border: 1px solid #efe3d1; border-radius: 26px;
-      background: var(--paper); box-shadow: var(--shadow);
+      background: var(--paper);
     }
     .celebration::before {
       content: ""; position: absolute; top: 24px; right: 30px;
@@ -133,11 +133,10 @@
       padding: 10px 17px; border: 0; border-radius: 999px; cursor: pointer;
       background: linear-gradient(125deg, var(--chocolate-deep), var(--chocolate) 60%, #704633);
       color: #ffedcc; font-size: 12px; font-weight: 800; letter-spacing: .04em;
-      box-shadow: 0 6px 16px rgba(64,35,25,.22);
       transition: transform .15s ease, box-shadow .2s ease;
     }
     .celebrate-btn .ico { color: #ffd98d; font-size: 14px; vertical-align: 0; }
-    .celebrate-btn:hover { box-shadow: 0 9px 20px rgba(64,35,25,.28); }
+    .celebrate-btn:hover { }
     .celebrate-btn:active { transform: scale(.96); }
     .celebrate-btn:focus-visible { outline: 3px solid #e8b95f; outline-offset: 3px; }
     .target-stamp {
@@ -159,40 +158,37 @@
     .winners-heading .ico { color: #d79c36; font-size: 16px; }
     .winners-heading::after { content: ""; height: 1px; flex: 1; background: var(--line); }
 
-    /* =========================================================
-       WINNER TIMELINE — one continuous top-to-bottom line
-       Every member receives equal visual recognition.
-       ========================================================= */
-    .winner-timeline { position: relative; display: grid; gap: 13px; padding: 3px 0 3px 25px; }
-    .winner-timeline::before {
-      content: ""; position: absolute; left: 8px; top: 15px; bottom: 15px;
-      width: 2px; border-radius: 5px;
-      background: linear-gradient(to bottom, #e8b95f, #e9a5a5, #9cb8dc, #9fc9a8, #b6a2d7);
-    }
-    .winner-row {
-      position: relative; display: flex; align-items: center; gap: 13px;
-      min-height: 66px; padding: 11px 15px 11px 13px;
-      border: 1px solid #f0e7da; border-radius: 16px;
-      background: #fffdfa; box-shadow: 0 4px 14px rgba(91,52,38,.035);
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-    .winner-row:hover { transform: translateX(4px); box-shadow: 0 8px 20px rgba(91,52,38,.08); }
-    .timeline-dot {
-      position: absolute; left: -24px; top: 50%; width: 12px; height: 12px;
-      border: 3px solid var(--paper); border-radius: 50%; transform: translateY(-50%);
-      background: var(--dot-color, var(--gold)); box-shadow: 0 0 0 2px var(--dot-ring, #e8c77f);
-    }
-    .confetti-icon {
-      display: grid; place-items: center; flex: 0 0 auto; width: 39px; height: 39px;
-      border-radius: 13px; color: var(--member-color); background: var(--member-bg);
-    }
-    .winner-info { min-width: 0; flex: 1; }
-    .winner-name {
-      color: var(--member-color); font-size: 15px; font-weight: 850;
-      letter-spacing: -.015em; overflow-wrap: anywhere;
-    }
-    .winner-caption { margin-top: 2px; color: #9b8b7d; font-size: 10px; }
-    .winner-cheer { display: inline-flex; color: #d5a04a; font-size: 17px; white-space: nowrap; }
+    /* ===== PODIUM: DOM order 1-2-3, desktop visual order 2-1-3 ===== */
+    .podium { display: grid; grid-template-columns: 1fr 1.15fr 1fr; align-items: end; gap: 12px; }
+    .slot { grid-row: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 10px; padding: 18px 14px; text-align: center; border: 1px solid #eadfce; border-radius: 14px 14px 6px 6px; color: #402319; overflow-wrap: anywhere; }
+    .slot-1 { grid-column: 2; min-height: 250px; background: #402319; color: #fff8eb; border: 2px solid #e8aa42; outline: 1px solid #e8aa42; outline-offset: -7px; }
+    .slot-2 { grid-column: 1; min-height: 208px; background: #fff8eb; }
+    .slot-3 { grid-column: 3; min-height: 186px; background: #f7ecda; }
+    .slot-rank { font: 700 30px/1 Georgia, serif; font-variant-numeric: tabular-nums lining-nums; }
+    .slot-1 .slot-rank { font-size: 46px; color: #ffd98d; }
+    .slot-name { font: 700 18px/1.25 Georgia, serif; }
+    .slot-1 .slot-name { font-size: 23px; }
+    .slot-note { font-size: 11px; opacity: .75; }
+    .badge { padding: 4px 10px; border: 1px solid currentColor; border-radius: 4px; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    /* ===== ANIMATED RANK CARDS + LEDGER (4th onward) ===== */
+    .ledger { margin-top: 16px; border-top: 2px solid #5b3426; }
+    .ledger-row { display: flex; align-items: center; gap: 13px; padding: 12px 4px; border-bottom: 1px solid #eadfce; }
+    .rank-card { display: flex; justify-content: center; flex: 0 0 auto; width: 46px; height: 46px; padding-top: 11px; border: 1px solid #eadfce; border-radius: 9px; background: linear-gradient(#fff8eb 49.5%, #eadfce 50%, #fffdf7 51%); color: #402319; font: 700 19px/24px Georgia, serif; font-variant-numeric: tabular-nums lining-nums; }
+    .digit { height: 24px; overflow: hidden; }
+    .strip { display: block; transform: translateY(-96px); }
+    .strip span { display: block; height: 24px; }
+    .ledger-info { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .ledger-name { color: #402319; font-weight: 800; }
+    .ledger-note { color: #8d7b6d; font-size: 11px; }
+    .ledger .badge { color: #5b3426; }
+    /* ===== ROLL OF HONOUR: framed certificate, equal names, no ranking ===== */
+    .honour { padding: 34px clamp(14px, 5vw, 48px) 30px; text-align: center; background: #fff8eb; border: 1px solid #e8aa42; outline: 3px double #e8aa42; outline-offset: -10px; }
+    .laurel { display: block; width: 104px; height: 82px; margin: 0 auto 4px; color: #b58332; fill: currentColor; }
+    .honour-title { margin: 0; color: #402319; font: 400 clamp(27px, 5vw, 38px)/1.2 Georgia, serif; }
+    .honour-sub { margin: 6px 0 20px; color: #806b5b; font: italic 14px/1.5 Georgia, serif; }
+    .honour-names { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 36px; margin: 0; padding: 0; list-style: none; }
+    .honour-names li { flex: 0 1 calc(50% - 18px); min-width: 0; padding: 17px 4px; border-top: 1px solid #eadfce; color: #5b3426; font: 400 23px/1.3 Georgia, serif; overflow-wrap: anywhere; }
+    .honour-names li::after { content: ""; display: block; width: 6px; height: 6px; margin: 9px auto 0; background: #e8aa42; transform: rotate(45deg); }
     .footer-cheer {
       display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px;
       margin-top: 27px; padding-top: 21px; border-top: 1px solid var(--line);
@@ -205,12 +201,9 @@
        CLICK SPARKLES — weekly panel only (falls from the top)
        ========================================================= */
     .sparkle-layer {
-      position: absolute; inset: 0; z-index: 5; overflow: hidden; pointer-events: none;
+      position: fixed; inset: 0; z-index: 50; overflow: hidden; pointer-events: none;
     }
-    .sparkle-particle {
-      position: absolute; top: -34px; display: block; line-height: 0;
-      will-change: transform, opacity; opacity: 0;
-    }
+    .sparkle-particle { position: absolute; top: 0; left: 0; display: block; opacity: 0; will-change: transform, opacity; }
     .sparkle-particle svg { display: block; width: 100%; height: 100%; fill: currentColor; }
 
     /* =========================================================
@@ -219,7 +212,7 @@
     .view-tabs {
       display: flex; gap: 8px; width: fit-content; max-width: 100%;
       margin: 0 auto 18px; padding: 6px; border: 1px solid #eadfce;
-      border-radius: 999px; background: #fffdf7; box-shadow: 0 5px 18px rgba(91,52,38,.06);
+      border-radius: 999px; background: #fffdf7;
     }
     .view-tab {
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
@@ -230,7 +223,6 @@
     .view-tab .ico { font-size: 15px; vertical-align: 0; }
     .view-tab[aria-selected="true"] {
       background: var(--chocolate); color: #fff8eb;
-      box-shadow: 0 4px 12px rgba(64,35,25,.18);
     }
     .view-tab:focus-visible { outline: 3px solid #e8b95f; outline-offset: 3px; }
     .view-panel[hidden] { display: none; }
@@ -243,26 +235,7 @@
       border-radius: 10px; background: #fffaf1; color: var(--chocolate);
       font: inherit; font-size: 12px; font-weight: 750;
     }
-    .daily-list { display: grid; gap: 11px; margin-top: 23px; }
-    .daily-row {
-      display: flex; align-items: center; gap: 13px; min-height: 72px;
-      padding: 12px 16px; border: 1px solid #f0e7da; border-radius: 16px;
-      background: #fffdfa; box-shadow: 0 4px 14px rgba(91,52,38,.035);
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-    .daily-row:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(91,52,38,.08); }
-    .daily-medal {
-      display: grid; place-items: center; flex: 0 0 auto; width: 42px; height: 42px;
-      border-radius: 14px; color: var(--member-color); background: var(--member-bg); font-size: 20px;
-    }
-    .daily-info { min-width: 0; flex: 1; }
-    .daily-name { color: var(--member-color); font-size: 15px; font-weight: 850; overflow-wrap: anywhere; }
-    .daily-caption { margin-top: 3px; color: #9b8b7d; font-size: 11px; }
-    .daily-hours {
-      flex: 0 0 auto; color: var(--chocolate); font-size: 18px; font-weight: 900;
-      letter-spacing: -.04em; white-space: nowrap;
-    }
-    .daily-hours small { display: block; color: #a18d7a; font-size: 9px; font-weight: 800; letter-spacing: .1em; text-align: right; text-transform: uppercase; }
+    .daily-list { margin-top: 23px; }
     .daily-note {
       display: flex; align-items: center; justify-content: center; gap: 7px;
       margin-top: 22px; color: #8d7053; text-align: center; font-size: 12px; font-weight: 700;
@@ -270,8 +243,6 @@
     .daily-note .ico { color: #d79c36; font-size: 15px; }
     @media (max-width: 420px) {
       .view-tab { min-width: 0; padding: 10px 17px; }
-      .daily-row { gap: 10px; padding: 11px; }
-      .daily-hours { font-size: 16px; }
       .daily-date { align-items: flex-start; flex-direction: column; }
     }
 
@@ -324,6 +295,9 @@
        ========================================================= */
     @media (max-width: 600px) {
       .page { width: min(100% - 24px, 520px); }
+      .honour-names li { flex-basis: 100%; font-size: 21px; }
+      .podium { grid-template-columns: 1fr; }
+      .slot { grid-column: 1; grid-row: auto; min-height: 0; }
       .hero { padding-top: 19px; padding-bottom: 100px; }
       .topline { align-items: flex-start; }
       .season-pill { font-size: 9px; padding: 7px 9px; }
@@ -340,15 +314,12 @@
       .target-stamp span { font-size: 8px; }
       .section-top { gap: 10px; }
       .week-date { max-width: 225px; font-size: 11px; }
-      .winner-name { font-size: 14px; }
-      .winner-row { padding-right: 11px; }
     }
     @media (max-width: 370px) {
       .brand-name { font-size: 12px; }
       .brand-sub { font-size: 8px; }
       .season-pill { max-width: 112px; text-align: center; }
       .target-stamp { width: 66px; height: 66px; }
-      .winner-cheer { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
@@ -356,6 +327,8 @@
   </style>
 </head>
 <body>
+  <!-- SPARKLES: full-screen layer, rains from the top -->
+  <div class="sparkle-layer" id="sparkle-layer" aria-hidden="true"></div>
   <!-- =======================================================
        HTML: CHOCOLATE HEADER WITH WAVE TRANSITION
        ======================================================= -->
@@ -409,9 +382,6 @@
     </nav>
 
     <section class="celebration view-panel" id="weekly-panel" role="tabpanel" aria-labelledby="weekly-tab">
-      <!-- Sparkles fall inside this layer. It exists only in the weekly panel. -->
-      <div class="sparkle-layer" id="sparkle-layer" aria-hidden="true"></div>
-
       <div class="section-top">
         <div>
           <div class="section-kicker">The week in review</div>
@@ -440,9 +410,9 @@
 
       <div class="winners-heading"><span>
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.5 5.1 5.7.9-4.1 4 .97 5.7L12 15.8l-5.1 2.7.97-5.7-4.1-4 5.7-.9L12 2.8Z"/></svg>
-        The achievers
+        This week's honorees
       </span></div>
-      <div class="winner-timeline" id="winner-list" aria-live="polite"></div>
+      <div id="winner-list" aria-live="polite"></div>
 
       <div class="footer-cheer">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21 9 8l7 7-12 6Z"/><path d="M14 4v2M19 9h2M18 4l-1.5 1.5M17 13l2 1.5"/></svg>
@@ -543,8 +513,8 @@
 
        Example:
          dailyAchievers: [
-           { name: "Alex", hours: "10h 15m" },
-           { name: "Sam", hours: "9h 30m", note: "Friday" }
+           { name: "Adnan", hours: "10h 15m" },
+           { name: "Etquan", hours: "9h 30m", note: "Friday" }
          ]
        ======================================================= */
     const GRINDERS_WEEK_DATA = {
@@ -562,7 +532,7 @@
 
       dailyDate: "2026-12-20",
       dailyAchievers: [
-        
+       
       ]
     };
 
@@ -582,9 +552,8 @@
       const dailyPanel = document.getElementById("daily-panel");
       const sparkleLayer = document.getElementById("sparkle-layer");
 
-      // Reusable SVG icons (no emoji anywhere on the page).
       const ICON_SPROUT = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6Z"/><path d="M12 16c0-3-2-5-6-5 0 3 2 5 6 5Z"/></svg>';
-      const ICON_MEDAL = '<svg class="ico ico-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6L12 1Z"/></svg>';
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
       // Format dates consistently without local timezone date shifts.
       function formatDate(value) {
@@ -602,39 +571,94 @@
         dailyDateElement.textContent = formatDate(GRINDERS_WEEK_DATA.dailyDate);
       }
 
-      function renderDailyAchievers() {
-        dailyList.replaceChildren();
-        const achievers = Array.isArray(GRINDERS_WEEK_DATA.dailyAchievers)
-          ? GRINDERS_WEEK_DATA.dailyAchievers
-          : [];
+      /* ===== PODIUM: ranked, Daily only ===== */
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        node.className = className;
+        if (text !== undefined) node.textContent = text; // member text is never parsed as HTML
+        return node;
+      }
 
-        if (achievers.length === 0) {
-          const empty = document.createElement("div");
-          empty.className = "empty-state";
-          empty.innerHTML = `<div class="empty-icon" aria-hidden="true">${ICON_SPROUT}</div><strong>No daily achievers listed yet.</strong><p>Today's report will appear here.</p>`;
-          dailyList.append(empty);
+      function renderBoard(target, entries, emptyTitle, emptyText) {
+        target.replaceChildren();
+        if (!entries.length) {
+          const empty = el("div", "empty-state");
+          empty.innerHTML = `<div class="empty-icon" aria-hidden="true">${ICON_SPROUT}</div>`;
+          empty.append(el("strong", "", emptyTitle), el("p", "", emptyText));
+          target.append(empty);
           return;
         }
-
-        achievers.forEach((member, index) => {
-          const palette = palettes[index % palettes.length];
-          const row = document.createElement("article");
-          row.className = "daily-row";
-          row.style.setProperty("--member-color", palette.color);
-          row.style.setProperty("--member-bg", palette.bg);
-          row.innerHTML = `
-            <div class="daily-medal" aria-hidden="true">${ICON_MEDAL}</div>
-            <div class="daily-info">
-              <div class="daily-name"></div>
-              <div class="daily-caption"></div>
-            </div>
-            <div class="daily-hours"><span class="hours-value"></span><small>Focused</small></div>
-          `;
-          row.querySelector(".daily-name").textContent = String(member.name ?? "Unnamed member");
-          row.querySelector(".daily-caption").textContent = member.note ? String(member.note) : "Daily goal completed · 9+ hours";
-          row.querySelector(".hours-value").textContent = String(member.hours ?? "9h+");
-          dailyList.append(row);
+        const podium = el("div", "podium");
+        entries.slice(0, 3).forEach((entry, i) => {
+          const slot = el("article", `slot slot-${i + 1}`);
+          slot.append(el("div", "slot-rank", ["1st", "2nd", "3rd"][i]), el("div", "slot-name", entry.name));
+          if (entry.note) slot.append(el("div", "slot-note", entry.note));
+          slot.append(el("span", "badge", entry.badge));
+          podium.append(slot);
         });
+        target.append(podium);
+        if (entries.length < 4) return;
+        const ledger = el("div", "ledger");
+        entries.slice(3).forEach((entry, i) => {
+          const row = el("article", "ledger-row");
+          const info = el("div", "ledger-info");
+          info.append(el("div", "ledger-name", entry.name), el("div", "ledger-note", entry.note));
+          const card = rankCard(i + 4);
+          row.append(card, info, el("span", "badge", entry.badge));
+          ledger.append(row);
+          if (observer) observer.observe(card);
+        });
+        target.append(ledger);
+      }
+
+      /* ===== ANIMATED RANK CARDS: digit roll + spring settle ===== */
+      function rankCard(number) {
+        const card = el("span", "rank-card");
+        card.setAttribute("role", "img");
+        card.setAttribute("aria-label", `Number ${number}`);
+        for (const d of String(number).padStart(2, "0")) {
+          const digit = el("span", "digit");
+          const strip = el("span", "strip");
+          for (let step = -4; step <= 1; step++) strip.append(el("span", "", String((Number(d) + step + 10) % 10)));
+          digit.setAttribute("aria-hidden", "true");
+          digit.append(strip);
+          card.append(digit);
+        }
+        return card;
+      }
+
+      const observer = "IntersectionObserver" in window ? new IntersectionObserver((items) => {
+        items.filter((item) => item.isIntersecting).forEach(({ target }, order) => {
+          observer.unobserve(target);
+          if (reduceMotion.matches || !target.animate) return;
+          const timing = { duration: 750, delay: order * 70, easing: "cubic-bezier(.22,1.3,.36,1)", fill: "backwards" };
+          target.querySelectorAll(".strip").forEach((strip) =>
+            strip.animate([{ transform: "translateY(0)" }, { transform: "translateY(-96px)" }], timing));
+          target.animate([{ transform: "scale(.85)" }, { transform: "scale(1)" }], timing);
+        });
+      }, { threshold: 0.6 }) : null;
+
+      const list = (value) => Array.isArray(value) ? value : [];
+
+      // "10h 15m", "9:30" or "9.5" become minutes, so Daily ranks by time.
+      function toMinutes(value) {
+        const text = String(value ?? "");
+        const clock = text.match(/^\s*(\d+):(\d+)/);
+        if (clock) return clock[1] * 60 + Number(clock[2]);
+        const h = text.match(/([\d.]+)\s*h/i), m = text.match(/(\d+)\s*m/i);
+        if (h || m) return (h ? parseFloat(h[1]) * 60 : 0) + (m ? Number(m[1]) : 0);
+        return (parseFloat(text) || 0) * 60;
+      }
+
+      function renderDailyAchievers() {
+        const entries = [...list(GRINDERS_WEEK_DATA.dailyAchievers)]
+          .sort((a, b) => toMinutes(b.hours) - toMinutes(a.hours))
+          .map((member) => ({
+            name: String(member.name ?? "Unnamed member"),
+            note: member.note ? String(member.note) : "Daily goal completed",
+            badge: `${member.hours ?? "9h+"} focused`
+          }));
+        renderBoard(dailyList, entries, "No daily achievers listed yet.", "Today's report will appear here.");
       }
 
       function activateView(view) {
@@ -665,134 +689,80 @@
           `${formatDate(GRINDERS_WEEK_DATA.weekStart)} – ${formatDate(GRINDERS_WEEK_DATA.weekEnd)}`;
       }
 
-      // A rotating palette gives names individual colors while keeping
-      // every winner card the same size, weight, and visual importance.
-      const palettes = [
-        { color: "#bd7831", bg: "#fff2dc", dot: "#e6b65e", ring: "#f0d7a5" },
-        { color: "#bd6376", bg: "#fff0f2", dot: "#df91a0", ring: "#f2d1d7" },
-        { color: "#4e83b4", bg: "#edf5ff", dot: "#81add5", ring: "#c9dced" },
-        { color: "#548766", bg: "#edf7ef", dot: "#8fbd9b", ring: "#d0e6d3" },
-        { color: "#8264aa", bg: "#f4effb", dot: "#ad95d0", ring: "#dfd4ef" },
-        { color: "#b26d3e", bg: "#fff1e7", dot: "#d9a17b", ring: "#efd7c6" },
-        { color: "#397f7d", bg: "#eaf7f5", dot: "#80b9b2", ring: "#cbe6e1" }
-      ];
-
-      // Small SVG sparkle shapes used for the winner rows and the click effect.
-      const sparkleShapes = [
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6L12 1Z"/></svg>',
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg>',
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 10-3 10-3-10 3-10Z"/><path d="M2 12l10-3 10 3-10 3-10-3Z"/></svg>',
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2 7.4 6.8-3.2-3.2 6.8L22 15l-7.4 2L12 22l-2.6-5L2 15l7.4-2.2-3.2-6.8 6.8 3.2L12 2Z"/></svg>'
-      ];
-
-      function showEmptyState() {
-        const empty = document.createElement("div");
-        empty.className = "empty-state";
-        empty.innerHTML = `<div class="empty-icon" aria-hidden="true">${ICON_SPROUT}</div><strong>No weekly winners listed yet.</strong><p>Weekly achievements will appear here.</p>`;
-        winnerList.append(empty);
+      /* ===== ROLL OF HONOUR: list order, no numbers ===== */
+      function laurel() {
+        let leaves = "";
+        [105, 130, 155, 180, 205, 230].forEach((angle) => {
+          const x = 52 + 36 * Math.cos(angle * Math.PI / 180);
+          const y = 40 + 36 * Math.sin(angle * Math.PI / 180);
+          [-35, 35].forEach((tilt) => {
+            leaves += `<ellipse cx="${x}" cy="${y}" rx="8" ry="3" transform="rotate(${angle + 90 + tilt} ${x} ${y})"/>`;
+          });
+        });
+        return `<svg class="laurel" viewBox="0 0 104 82" aria-hidden="true"><g>${leaves}</g><g transform="matrix(-1 0 0 1 104 0)">${leaves}</g><path d="M52 24l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/></svg>`;
       }
 
       function renderWinners() {
-        winnerList.replaceChildren();
-
-        const winners = Array.isArray(GRINDERS_WEEK_DATA.weeklyWinners)
-          ? GRINDERS_WEEK_DATA.weeklyWinners
-          : [];
-
-        if (winners.length === 0) {
-          showEmptyState();
+        const names = list(GRINDERS_WEEK_DATA.weeklyWinners);
+        if (!names.length) {
+          renderBoard(winnerList, [], "No weekly winners listed yet.", "Weekly achievements will appear here.");
           return;
         }
-
-        winners.forEach((member, index) => {
-          const palette = palettes[index % palettes.length];
-          const row = document.createElement("article");
-          row.className = "winner-row";
-          row.style.setProperty("--member-color", palette.color);
-          row.style.setProperty("--member-bg", palette.bg);
-          row.style.setProperty("--dot-color", palette.dot);
-          row.style.setProperty("--dot-ring", palette.ring);
-
-          // Static SVG decoration; member-provided text is inserted safely
-          // through textContent rather than interpreted as HTML.
-          row.innerHTML = `
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <div class="confetti-icon" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
-                <path d="m12 2.8 2.5 5.1 5.7.9-4.1 4 .97 5.7L12 15.8l-5.1 2.7.97-5.7-4.1-4 5.7-.9L12 2.8Z" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="winner-info">
-              <div class="winner-name"></div>
-              <div class="winner-caption">60+ focused hours · Weekly goal completed</div>
-            </div>
-            <div class="winner-cheer" aria-hidden="true"></div>
-          `;
-
-          row.querySelector(".winner-name").textContent = String(member);
-          const cheer = row.querySelector(".winner-cheer");
-          cheer.innerHTML = sparkleShapes[index % sparkleShapes.length];
-          const cheerSvg = cheer.querySelector("svg");
-          cheerSvg.setAttribute("width", "17");
-          cheerSvg.setAttribute("height", "17");
-          cheerSvg.setAttribute("fill", "currentColor");
-          winnerList.append(row);
-        });
+        const honour = el("div", "honour");
+        honour.innerHTML = laurel();
+        const roll = el("ul", "honour-names");
+        names.forEach((name) => roll.append(el("li", "", String(name))));
+        honour.append(
+          el("h3", "honour-title", "Roll of Honour"),
+          el("p", "honour-sub", "For completing 60 or more focused hours this week"),
+          roll
+        );
+        winnerList.replaceChildren(honour);
       }
 
-      /* =========================================================
-         CLICK SPARKLES — weekly panel only.
-         Particles spawn above the panel and fall downward, twinkling.
-         The daily panel has no listener and no sparkle layer.
-         ========================================================= */
-      const sparkleColors = ["#e8aa42", "#e77e91", "#5b91c9", "#639c78", "#9275bd", "#f4c978"];
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      /* ===== SPARKLES: waves raining from the top of the screen (weekly button) ===== */
+      const colors = ["#e8aa42", "#e77e91", "#5b91c9", "#639c78", "#9275bd", "#ffd98d"];
+      const shapes = [
+        '<path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><circle cx="12" cy="12" r="3" style="fill:var(--b)"/>',
+        '<path d="M6 1c10 5-4 12 7 21l5-2C8 13 22 7 11 0z"/>',
+        '<path d="M12 1l8 11-8 11-8-11z"/><path d="M12 1l8 11h-8z" style="fill:var(--b)"/>',
+        '<path d="M11 1h2v7h-2zM11 16h2v7h-2zM1 11h7v2H1zM16 11h7v2h-7z"/><path d="M5 4l4 4-1 1-4-4zM20 5l-4 4-1-1 4-4zM4 19l4-4 1 1-4 4zM19 20l-4-4 1-1 4 4z" style="fill:var(--b)"/>'
+      ];
+      const pick = (items) => items[Math.floor(Math.random() * items.length)];
 
-      function sparkleBurst(event) {
+      function sparkleBurst() {
         if (reduceMotion.matches) return;
-        const bounds = weeklyPanel.getBoundingClientRect();
-        const width = bounds.width;
-        const height = bounds.height;
-        const btnBounds = event.currentTarget.getBoundingClientRect();
-        const clickX = btnBounds.left + btnBounds.width / 2 - bounds.left;
-        const count = 28;
+        const width = window.innerWidth, height = window.innerHeight;
+        while (sparkleLayer.childElementCount > 300) sparkleLayer.firstElementChild.remove();
 
-        // Keep the DOM light if someone clicks very quickly.
-        while (sparkleLayer.childElementCount > 140) sparkleLayer.firstElementChild.remove();
-
-        for (let i = 0; i < count; i++) {
-          const particle = document.createElement("span");
-          particle.className = "sparkle-particle";
-          const size = 10 + Math.random() * 14;
-          // Most sparkles rain near the click position, some across the whole top edge.
-          const nearClick = Math.random() < 0.7;
-          const x = nearClick
-            ? clickX + (Math.random() - 0.5) * Math.min(width * 0.6, 340)
-            : Math.random() * width;
-          particle.style.left = `${Math.max(4, Math.min(width - size - 4, x))}px`;
+        for (let i = 0; i < 220; i++) {
+          const particle = el("span", "sparkle-particle");
+          const size = 8 + Math.random() * (i % 9 ? 13 : 24);
           particle.style.width = particle.style.height = `${size}px`;
-          particle.style.color = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
-          particle.innerHTML = sparkleShapes[Math.floor(Math.random() * sparkleShapes.length)];
+          particle.style.color = pick(colors);
+          particle.style.setProperty("--b", pick(colors));
+          particle.innerHTML = `<svg viewBox="0 0 24 24">${pick(shapes)}</svg>`;
           sparkleLayer.append(particle);
 
-          const drift = (Math.random() - 0.5) * 110;
-          const spin = (Math.random() - 0.5) * 540;
-          const fall = Math.min(height + 50, 300 + Math.random() * 380);
-          const animation = particle.animate(
-            [
-              { transform: "translate(0, 0) rotate(0deg) scale(.3)", opacity: 0 },
-              { transform: `translate(${drift * 0.15}px, ${fall * 0.1}px) rotate(${spin * 0.15}deg) scale(1)`, opacity: 1, offset: 0.12 },
-              { transform: `translate(${drift * 0.6}px, ${fall * 0.6}px) rotate(${spin * 0.6}deg) scale(.85)`, opacity: 0.95, offset: 0.65 },
-              { transform: `translate(${drift}px, ${fall}px) rotate(${spin}deg) scale(.35)`, opacity: 0 }
-            ],
-            {
-              duration: 1700 + Math.random() * 1400,
-              delay: Math.random() * 450,
-              easing: "cubic-bezier(.35,.1,.65,1)",
-              fill: "both"
-            }
-          );
-          animation.onfinish = () => particle.remove();
+          const x0 = Math.random() * width;
+          const sway = 12 + Math.random() * 36, phase = Math.random() * 6.28;
+          const spin = (Math.random() - 0.5) * 900, flip = Math.random() * 900;
+          const frames = Array.from({ length: 21 }, (_, step) => {
+            const t = step / 20;
+            const x = x0 + Math.sin(t * 9 + phase) * sway;
+            const y = -40 + (height + 80) * Math.pow(t, 1.25);
+            const scale = step === 0 ? 0.3 : step === 2 ? 1.35 : 1;
+            return {
+              transform: `translate(${x}px, ${y}px) rotateX(${flip * t}deg) rotateY(${flip * t * 0.6}deg) rotate(${spin * t}deg) scale(${scale})`,
+              opacity: step === 0 ? 0 : t < 0.85 ? 1 : (1 - t) * 6
+            };
+          });
+          const animation = particle.animate(frames, {
+            duration: 2400 + Math.random() * 2000,
+            delay: (i % 4) * 350 + Math.random() * 300,
+            fill: "both"
+          });
+          animation.onfinish = animation.oncancel = () => particle.remove();
         }
       }
 
