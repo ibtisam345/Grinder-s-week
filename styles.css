@@ -126,7 +126,6 @@
       transition: transform .15s ease, box-shadow .2s ease;
     }
     .celebrate-btn .ico { color: #ffd98d; font-size: 14px; vertical-align: 0; }
-    .celebrate-btn:hover { }
     .celebrate-btn:active { transform: scale(.96); }
     .celebrate-btn:focus-visible { outline: 3px solid #e8b95f; outline-offset: 3px; }
     .target-stamp {
