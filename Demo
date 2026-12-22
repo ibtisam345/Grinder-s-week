@@ -5,7 +5,7 @@ const dailyAchievers = [
     },
     {
         name: "Test User",
-        studyTime: "8 hours 15 minutes"
+        studyTime: "9 hours 15 minutes"
     }
 ];
 
