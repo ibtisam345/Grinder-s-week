@@ -1,0 +1,12 @@
+const dailyAchievers = [
+    {
+        name: "Demo Student",
+        studyTime: "9 hours 30 minutes"
+    },
+    {
+        name: "Test User",
+        studyTime: "8 hours 15 minutes"
+    }
+];
+
+console.log(dailyAchievers);
