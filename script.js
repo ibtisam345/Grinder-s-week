@@ -41,12 +41,12 @@
         "Ibtisam Adnan",
       ],
 
-      dailyDate: "2026-12-21",
-      dailyAchievers: [
-       { name: "Manvita", hours: "12h 8m", note: "14 sessions"},
-       { name: "Sanvi", hours: "9h", note: "9 sessions"},
-       { name: "Md Aamir", hours: "9h", note: "14 sessions"}
-      ]
+      dailyDate: "2026-12-22",
+dailyAchievers: [
+    { name: "Demo Student", hours: "10h 30m", note: "DEMO ONLY" },
+    { name: "Test User", hours: "9h 45m", note: "DEMO ONLY" },
+    { name: "Sample Member", hours: "9h 15m", note: "DEMO ONLY" }
+]
     };
 
     /* =========================================================
