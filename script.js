@@ -29,23 +29,16 @@
          ]
        ======================================================= */
     const GRINDERS_WEEK_DATA = {
-      weekStart: "2026-12-11",
-      weekEnd: "2026-12-17",
+      weekStart: "2026-12-18",
+      weekEnd: "2026-12-24",
 
       weeklyWinners: [
-        "ETQUAN",
-        "Gojo Satoru",
-        "Manvita Hamsini",
-        "Vira",
-        "Moonbean",
-        "Ibtisam Adnan",
+        "Md Aamir"
       ],
 
-      dailyDate: "2026-12-23",
+      dailyDate: "2026-12-24",
       dailyAchievers: [
-       { name: "ETQUAN", hours: "9h 15m", note: "12 sessions"},
-       { name: "Md Aamir", hours: "9h", note: "9 sessions"},
-       { name: "Sanvi", hours: "9h", note: "9 sessions"}
+       
       ]
     };
 
