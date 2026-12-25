@@ -36,9 +36,10 @@
         "Md Aamir"
       ],
 
-      dailyDate: "2026-12-24",
+      dailyDate: "2026-12-25",
       dailyAchievers: [
-       
+        {name: "ETQUAN", hours: "10h 41m", note: "13 sessions"},
+        {name: "Anonymous Hustler", hours: "9h", note: "9 sessions"}
       ]
     };
 
