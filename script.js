@@ -38,8 +38,8 @@
 
       dailyDate: "2026-12-27",
       dailyAchievers: [
-        {name: "ETQUAN", hours: "10h 13m", note: "11 sessions"},
-             {name: "Manvita", hourse: "9h 50m", note: "12 sessions"}
+        {name: "ETQUAN", hours: "10h 50m", note: "12 sessions"},
+        {name: "Manvita", hours: "9h 50m", note: "12 sessions"}
        
       ]
     };
