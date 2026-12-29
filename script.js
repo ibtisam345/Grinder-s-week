@@ -36,11 +36,9 @@
         "Md Aamir"
       ],
 
-      dailyDate: "2026-12-27",
+      dailyDate: "2026-12-29",
       dailyAchievers: [
-        {name: "ETQUAN", hours: "10h 50m", note: "12 sessions"},
-        {name: "Manvita", hours: "9h 50m", note: "12 sessions"}
-       
+      
       ]
     };
 
