@@ -29,11 +29,11 @@
          ]
        ======================================================= */
     const GRINDERS_WEEK_DATA = {
-      weekStart: "2026-12-18",
-      weekEnd: "2026-12-24",
+      weekStart: "2026-12-25",
+      weekEnd: "2026-12-31",
 
       weeklyWinners: [
-        "Md Aamir"
+        "ETQUAN"
       ],
 
       dailyDate: "2026-12-31",
