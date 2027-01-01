@@ -36,9 +36,10 @@
         "ETQUAN"
       ],
 
-      dailyDate: "2026-12-31",
+      // don't forget to change dailyDate
+      dailyDate: "2027-01-01",
       dailyAchievers: [
-       {name: "ETQUAN", hours: "10h 44m", note: "13 sessions"}
+       
       ]
     };
 
